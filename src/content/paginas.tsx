@@ -19,6 +19,7 @@ import {
   QueijoSuico,
   TabelaAvaliacao,
 } from "@/components/dh";
+import { Icone, IconeChevron, IconeParada } from "@/components/icones";
 import { armadilhas, dezArmadilhas, gatilhos } from "./dados/armadilhas";
 import { ferramentasComuns, modos, ooppps, safe, star } from "./dados/modos";
 import { cpt as cptTexto, dds as ddsTexto } from "./dados/reunioes";
@@ -324,18 +325,14 @@ export const conteudos: Record<string, ReactNode> = {
       <div className="my-6 grid gap-4 sm:grid-cols-2">
         {gatilhos.map((g) => (
           <Cartao key={g.categoria}>
-            <h3 className="flex items-center gap-2 font-bold">
-              <span aria-hidden className="text-xl">
-                {g.icone}
-              </span>
+            <h3 className="flex items-center gap-2.5 font-bold">
+              <Icone nome={g.icone} className="size-5 shrink-0 text-marca" />
               {g.categoria}
             </h3>
             <ul className="mt-3 space-y-1.5 text-[0.95em]">
               {g.itens.map((i) => (
                 <li key={i} className="flex gap-2">
-                  <span aria-hidden className="text-alerta">
-                    ▸
-                  </span>
+                  <IconeChevron className="mt-1 size-3.5 shrink-0 text-alerta" />
                   <span className="text-pretty">{i}</span>
                 </li>
               ))}
@@ -374,9 +371,7 @@ export const conteudos: Record<string, ReactNode> = {
             <ul className="mt-2 space-y-1.5 text-[0.95em]">
               {ramo.itens.map((i) => (
                 <li key={i} className="flex gap-2">
-                  <span aria-hidden className="text-texto-suave">
-                    ▸
-                  </span>
+                  <IconeChevron className="mt-1 size-3.5 shrink-0 text-texto-suave" />
                   <span className="text-pretty">{i}</span>
                 </li>
               ))}
@@ -396,9 +391,7 @@ export const conteudos: Record<string, ReactNode> = {
             <ul className="mt-2 space-y-1.5 text-[0.95em]">
               {ramo.itens.map((i) => (
                 <li key={i} className="flex gap-2">
-                  <span aria-hidden className="text-texto-suave">
-                    ▸
-                  </span>
+                  <IconeChevron className="mt-1 size-3.5 shrink-0 text-texto-suave" />
                   <span className="text-pretty">{i}</span>
                 </li>
               ))}
@@ -511,9 +504,7 @@ export const conteudos: Record<string, ReactNode> = {
             <ul className="grid gap-1.5 text-[0.95em] sm:grid-cols-2">
               {f.precursores.map((p) => (
                 <li key={p} className="flex gap-2">
-                  <span aria-hidden className="text-alerta">
-                    ▸
-                  </span>
+                  <IconeChevron className="mt-1 size-3.5 shrink-0 text-alerta" />
                   <span className="text-pretty">{p}</span>
                 </li>
               ))}
@@ -691,7 +682,7 @@ export const conteudos: Record<string, ReactNode> = {
         <ul className="space-y-2">
           {cptTexto.criteriosParada.map((c) => (
             <li key={c} className="flex gap-2">
-              <span aria-hidden>✋</span>
+              <IconeParada className="mt-0.5 size-4 shrink-0 text-perigo" />
               <span className="text-pretty">{c}</span>
             </li>
           ))}
@@ -736,7 +727,7 @@ export const conteudos: Record<string, ReactNode> = {
         <ul className="space-y-2">
           {observador.elementosChave.map((e) => (
             <li key={e} className="flex gap-2">
-              <span aria-hidden>▸</span>
+              <IconeChevron className="mt-1 size-3.5 shrink-0 text-alerta" />
               <span className="text-pretty">{e}</span>
             </li>
           ))}
@@ -899,22 +890,6 @@ export const conteudos: Record<string, ReactNode> = {
         <strong>2019-08</strong> do Guia de Bolso de Desempenho Humano, com os
         formulários de DDS e CPT na Revisão nº 2/2019.
       </Paragrafo>
-
-      <Titulo2>Sobre esta publicação</Titulo2>
-      <Paragrafo>
-        Esta é uma reescrita do guia originalmente publicado em Google Sites. O
-        conteúdo foi migrado integralmente, incluindo os diagramas que antes
-        existiam apenas como imagem — agora em HTML, legíveis no celular,
-        pesquisáveis e acessíveis a leitores de tela.
-      </Paragrafo>
-
-      <Destaque tom="alerta" titulo="Conferência">
-        <p>
-          Onde havia um diagrama no original, a página traz um bloco “ver
-          diagrama original” com a imagem de origem, para conferir a fidelidade
-          da transcrição.
-        </p>
-      </Destaque>
     </>
   ),
 };

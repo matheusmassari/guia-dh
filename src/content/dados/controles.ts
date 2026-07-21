@@ -4,7 +4,7 @@ import type { ControleCritico } from "../tipos";
 export const controlesCriticos: ControleCritico[] = [
   {
     risco: "Trabalho em Altura",
-    icone: "🪜",
+    icone: "altura",
     controles: [
       "100% do tempo com o cinto de segurança ancorado em ponto certificado",
       "Barreira física de prevenção de quedas (guarda-corpo, limitador de acesso)",
@@ -12,7 +12,7 @@ export const controlesCriticos: ControleCritico[] = [
   },
   {
     risco: "Espaço Confinado",
-    icone: "🕳️",
+    icone: "confinado",
     controles: [
       "Plano de controle de energia e EBTV",
       "Plano de ventilação / exaustão de acordo com a tarefa",
@@ -22,7 +22,7 @@ export const controlesCriticos: ControleCritico[] = [
   },
   {
     risco: "Liberação de Energia Inesperada",
-    icone: "⚡",
+    icone: "energia",
     controles: [
       "Plano de controle de energia e EBTV",
       "EPI específico para a tarefa",
@@ -35,7 +35,7 @@ export const controlesCriticos: ControleCritico[] = [
   },
   {
     risco: "Içamento de Carga",
-    icone: "🏗️",
+    icone: "icamento",
     controles: [
       "Pessoas fora do raio de ação da carga",
       "Isolamento na área de içamento",
@@ -46,7 +46,7 @@ export const controlesCriticos: ControleCritico[] = [
   },
   {
     risco: "Equipamentos Móveis",
-    icone: "🚜",
+    icone: "movel",
     controles: [
       "Estacionamento estabilizado e uso de calços",
       "Isolamento da área de trabalho",
@@ -58,7 +58,7 @@ export const controlesCriticos: ControleCritico[] = [
   },
   {
     risco: "Contato com Eletricidade",
-    icone: "🔌",
+    icone: "eletricidade",
     controles: [
       "Uso de dispositivos de proteção do sistema elétrico (relé de proteção, disjuntores e outros que garantam a desconexão da fonte quando a proteção atuar)",
       "Uso de EPIs para trabalhos com eletricidade",
@@ -69,7 +69,7 @@ export const controlesCriticos: ControleCritico[] = [
   },
   {
     risco: "Queimadura Química",
-    icone: "🧪",
+    icone: "quimico",
     controles: [
       "Plano de controle de energia e EBTV",
       "EPI para proteção contra exposição química",

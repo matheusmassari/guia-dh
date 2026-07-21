@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { paginas, secoes } from "@/content/navegacao";
 import { buscar, type Resultado } from "@/content/indice";
+import { LogoEquatorial } from "./ui";
+import { IconeFechar, IconeLua, IconeMenu, IconeSol } from "./icones";
 
 function useFecharAoNavegar(fechar: () => void) {
   const caminho = usePathname();
@@ -21,39 +23,46 @@ function useFecharAoNavegar(fechar: () => void) {
 }
 
 function TemaToggle() {
-  const [tema, setTema] = useState<"auto" | "claro" | "escuro">("auto");
+  // `null` = ainda seguindo o sistema (nenhuma escolha salva).
+  const [tema, setTema] = useState<"claro" | "escuro" | null>(null);
+  const [sistemaEscuro, setSistemaEscuro] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    setSistemaEscuro(mq.matches);
+    const aoMudar = (e: MediaQueryListEvent) => setSistemaEscuro(e.matches);
+    mq.addEventListener("change", aoMudar);
+
     const salvo = localStorage.getItem("tema");
     if (salvo === "claro" || salvo === "escuro") setTema(salvo);
+
+    return () => mq.removeEventListener("change", aoMudar);
   }, []);
 
+  // Aparência efetiva agora: a escolha salva vence; sem escolha, segue o sistema.
+  const efetivoEscuro = tema ? tema === "escuro" : sistemaEscuro;
+
   function alternar() {
-    // auto → claro → escuro → auto
-    const proximo =
-      tema === "auto" ? "claro" : tema === "claro" ? "escuro" : "auto";
+    // Alterna sempre em relação ao que está na tela, então cada clique inverte
+    // de fato — sem o passo "morto" que existia no ciclo de três estados.
+    const proximo = efetivoEscuro ? "claro" : "escuro";
     setTema(proximo);
-    if (proximo === "auto") {
-      localStorage.removeItem("tema");
-      document.documentElement.removeAttribute("data-tema");
-    } else {
-      localStorage.setItem("tema", proximo);
-      document.documentElement.setAttribute("data-tema", proximo);
-    }
+    localStorage.setItem("tema", proximo);
+    document.documentElement.setAttribute("data-tema", proximo);
   }
 
-  const rotulo = { auto: "automático", claro: "claro", escuro: "escuro" }[tema];
-  const icone = { auto: "◐", claro: "☀", escuro: "☾" }[tema];
+  const rotulo = efetivoEscuro ? "escuro" : "claro";
+  const IconeTema = efetivoEscuro ? IconeLua : IconeSol;
 
   return (
     <button
       type="button"
       onClick={alternar}
-      className="grid size-11 place-items-center rounded-lg border border-borda bg-superficie text-lg hover:bg-superficie-2"
+      className="grid size-11 place-items-center rounded-lg border border-borda bg-superficie text-marca hover:bg-superficie-2"
       aria-label={`Tema ${rotulo}. Clique para alternar.`}
       title={`Tema: ${rotulo}`}
     >
-      <span aria-hidden>{icone}</span>
+      <IconeTema className="size-5" />
     </button>
   );
 }
@@ -195,8 +204,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
         Pular para o conteúdo
       </a>
 
-      {/* Barra superior — só no celular. */}
-      <header className="sem-impressao sticky top-0 z-40 flex items-center gap-3 border-b border-borda bg-superficie/95 px-3 py-2 backdrop-blur lg:hidden">
+      {/* Barra superior — só no celular. Keyline laranja: assinatura da marca. */}
+      <header className="sem-impressao sticky top-0 z-40 flex items-center gap-3 border-b-2 border-acento bg-superficie/95 px-3 py-2 backdrop-blur lg:hidden">
         <button
           type="button"
           onClick={() => setMenuAberto(true)}
@@ -204,12 +213,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
           aria-label="Abrir menu"
           aria-expanded={menuAberto}
         >
-          <span aria-hidden className="text-xl">
-            ☰
-          </span>
+          <IconeMenu className="size-6" />
         </button>
-        <Link href="/" className="font-bold whitespace-nowrap">
-          Guia DH
+        <Link href="/" className="flex min-w-0 items-center gap-2.5">
+          <LogoEquatorial className="h-5" />
+          <span aria-hidden className="h-5 w-px shrink-0 bg-borda" />
+          <span className="truncate text-sm font-bold">Guia DH</span>
         </Link>
         <div className="ml-auto flex items-center gap-2">
           <TemaToggle />
@@ -219,10 +228,16 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto flex max-w-7xl">
         {/* Sidebar — desktop. */}
         <aside className="sem-impressao sticky top-0 hidden h-dvh w-72 shrink-0 overflow-y-auto border-r border-borda px-3 py-5 lg:block">
-          <Link href="/" className="mb-1 block px-3 text-lg font-bold">
-            Guia de Bolso DH
+          <Link href="/" className="mb-4 block px-3">
+            <LogoEquatorial className="h-7" />
+            <span aria-hidden className="mt-3 block h-1 w-10 rounded-full bg-acento" />
+            <span className="mt-3 block text-lg leading-tight font-bold">
+              Guia de Bolso DH
+            </span>
+            <span className="mt-0.5 block text-sm text-texto-suave">
+              Desempenho Humano
+            </span>
           </Link>
-          <p className="mb-4 px-3 text-sm text-texto-suave">Desempenho Humano</p>
 
           <div className="mb-5 px-1">
             <Busca />
@@ -245,17 +260,20 @@ export function Shell({ children }: { children: React.ReactNode }) {
               tabIndex={-1}
             />
             <div className="absolute inset-y-0 left-0 flex w-[85%] max-w-sm flex-col overflow-y-auto bg-superficie px-3 py-4 shadow-xl">
-              <div className="mb-4 flex items-center justify-between px-2">
-                <span className="text-lg font-bold">Guia de Bolso DH</span>
+              <div className="mb-4 flex items-start justify-between gap-3 px-2">
+                <div className="min-w-0">
+                  <LogoEquatorial className="h-5" />
+                  <span className="mt-2 block text-base leading-tight font-bold">
+                    Guia de Bolso DH
+                  </span>
+                </div>
                 <button
                   type="button"
                   onClick={() => setMenuAberto(false)}
                   className="grid size-11 place-items-center rounded-lg border border-borda"
                   aria-label="Fechar menu"
                 >
-                  <span aria-hidden className="text-xl">
-                    ✕
-                  </span>
+                  <IconeFechar className="size-6" />
                 </button>
               </div>
 

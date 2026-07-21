@@ -5,48 +5,60 @@
   Motivo: precisamos de três estados — automático (prefers-color-scheme),
   claro forçado e escuro forçado — e o toggle grava data-tema no <html>.
   Com tokens semânticos, cada regra é escrita uma vez só.
+
+  Paleta: identidade Equatorial Energia. `marca` é o azul da campanha
+  "Movimento VC+ Seguro"; `marca-forte` é o azul-marinho do logotipo
+  corporativo; `acento` é o laranja da marca (uso decorativo — não passa
+  em contraste como texto sobre fundo claro). Os tons de segurança
+  (perigo/seguro) permanecem vermelho/verde por carregarem significado.
 */
 :root {
   color-scheme: light;
 
-  --fundo: #f6f7f9;
+  --fundo: #f4f6fa;
   --superficie: #ffffff;
-  --superficie-2: #eef1f5;
-  --borda: #d8dee7;
-  --texto: #16202e;
+  --superficie-2: #eceff5;
+  --borda: #d5dce7;
+  --texto: #14202e;
   --texto-suave: #4a5768;
 
-  --marca: #0b4f9e;
-  --marca-forte: #08386f;
-  --marca-suave: #e7f0fb;
+  --marca: #3052ab;
+  --marca-forte: #003a60;
+  --marca-suave: #e9eef9;
 
-  --alerta: #b8860b;
-  --alerta-fundo: #fdf5e0;
+  --acento: #f68712;
+  --acento-suave: #fdefe0;
+
+  --alerta: #a1530b;
+  --alerta-fundo: #fdefe0;
   --perigo: #b3261e;
   --perigo-fundo: #fdeceb;
   --seguro: #1b6e3c;
   --seguro-fundo: #e8f5ec;
 
-  --sombra: 0 1px 2px rgb(15 30 50 / 0.06), 0 4px 12px rgb(15 30 50 / 0.05);
+  --sombra: 0 1px 2px rgb(0 40 70 / 0.06), 0 4px 12px rgb(0 40 70 / 0.05);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
 
-    --fundo: #0d131c;
-    --superficie: #151d29;
-    --superficie-2: #1d2836;
-    --borda: #2c3a4d;
+    --fundo: #0b1119;
+    --superficie: #141c28;
+    --superficie-2: #1d2635;
+    --borda: #2b3849;
     --texto: #e8edf4;
     --texto-suave: #a3b1c4;
 
-    --marca: #6aa9f0;
-    --marca-forte: #9cc6f7;
-    --marca-suave: #16283f;
+    --marca: #6f9be8;
+    --marca-forte: #9dc0f0;
+    --marca-suave: #172740;
 
-    --alerta: #e5b84b;
-    --alerta-fundo: #2c2410;
+    --acento: #f79a3c;
+    --acento-suave: #2a1c0c;
+
+    --alerta: #f0a24e;
+    --alerta-fundo: #2a1c0c;
     --perigo: #f28b82;
     --perigo-fundo: #331715;
     --seguro: #7bc99a;
@@ -59,37 +71,41 @@
 /* O toggle vence a media query nos dois sentidos. */
 :root[data-tema="claro"] {
   color-scheme: light;
-  --fundo: #f6f7f9;
+  --fundo: #f4f6fa;
   --superficie: #ffffff;
-  --superficie-2: #eef1f5;
-  --borda: #d8dee7;
-  --texto: #16202e;
+  --superficie-2: #eceff5;
+  --borda: #d5dce7;
+  --texto: #14202e;
   --texto-suave: #4a5768;
-  --marca: #0b4f9e;
-  --marca-forte: #08386f;
-  --marca-suave: #e7f0fb;
-  --alerta: #b8860b;
-  --alerta-fundo: #fdf5e0;
+  --marca: #3052ab;
+  --marca-forte: #003a60;
+  --marca-suave: #e9eef9;
+  --acento: #f68712;
+  --acento-suave: #fdefe0;
+  --alerta: #a1530b;
+  --alerta-fundo: #fdefe0;
   --perigo: #b3261e;
   --perigo-fundo: #fdeceb;
   --seguro: #1b6e3c;
   --seguro-fundo: #e8f5ec;
-  --sombra: 0 1px 2px rgb(15 30 50 / 0.06), 0 4px 12px rgb(15 30 50 / 0.05);
+  --sombra: 0 1px 2px rgb(0 40 70 / 0.06), 0 4px 12px rgb(0 40 70 / 0.05);
 }
 
 :root[data-tema="escuro"] {
   color-scheme: dark;
-  --fundo: #0d131c;
-  --superficie: #151d29;
-  --superficie-2: #1d2836;
-  --borda: #2c3a4d;
+  --fundo: #0b1119;
+  --superficie: #141c28;
+  --superficie-2: #1d2635;
+  --borda: #2b3849;
   --texto: #e8edf4;
   --texto-suave: #a3b1c4;
-  --marca: #6aa9f0;
-  --marca-forte: #9cc6f7;
-  --marca-suave: #16283f;
-  --alerta: #e5b84b;
-  --alerta-fundo: #2c2410;
+  --marca: #6f9be8;
+  --marca-forte: #9dc0f0;
+  --marca-suave: #172740;
+  --acento: #f79a3c;
+  --acento-suave: #2a1c0c;
+  --alerta: #f0a24e;
+  --alerta-fundo: #2a1c0c;
   --perigo: #f28b82;
   --perigo-fundo: #331715;
   --seguro: #7bc99a;
@@ -107,6 +123,8 @@
   --color-marca: var(--marca);
   --color-marca-forte: var(--marca-forte);
   --color-marca-suave: var(--marca-suave);
+  --color-acento: var(--acento);
+  --color-acento-suave: var(--acento-suave);
   --color-alerta: var(--alerta);
   --color-alerta-fundo: var(--alerta-fundo);
   --color-perigo: var(--perigo);
@@ -134,6 +152,27 @@ body {
   font-size: clamp(1.0625rem, 0.99rem + 0.34vw, 1.125rem);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+  Logotipo Equatorial: a arte é azul-marinho sólido sobre transparência.
+  No tema escuro invertemos para branco com um filtro — logotipo monocromático,
+  então `brightness(0) invert(1)` o torna branco puro sem artefatos. O toggle
+  vence a media query nos dois sentidos, igual aos tokens de cor.
+*/
+.logo-equatorial {
+  height: auto;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .logo-equatorial {
+    filter: brightness(0) invert(1);
+  }
+}
+:root[data-tema="escuro"] .logo-equatorial {
+  filter: brightness(0) invert(1);
+}
+:root[data-tema="claro"] .logo-equatorial {
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -177,6 +216,10 @@ body {
     --texto-suave: #333;
     --borda: #999;
     --sombra: none;
+  }
+  /* O logotipo é sempre azul-marinho no papel, nunca invertido. */
+  .logo-equatorial {
+    filter: none !important;
   }
   .sem-impressao {
     display: none !important;

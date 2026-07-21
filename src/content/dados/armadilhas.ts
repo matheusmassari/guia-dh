@@ -156,22 +156,22 @@ export const gatilhos: { categoria: string; icone: string; itens: string[] }[] =
   [
     {
       categoria: "Escritos",
-      icone: "📄",
+      icone: "escritos",
       itens: ["Texto vago em documentos", 'Placa "pare"'],
     },
     {
       categoria: "Sensações",
-      icone: "💭",
+      icone: "sensacoes",
       itens: ['Pensamentos do tipo "algo não está certo aqui"'],
     },
     {
       categoria: "Físicos",
-      icone: "🙋",
+      icone: "fisicos",
       itens: ["Olhar para cima", "Coçar a cabeça", "Mãos na cintura"],
     },
     {
       categoria: "Verbais",
-      icone: "💬",
+      icone: "verbais",
       itens: [
         "Tenho 90% de certeza",
         "Já fiz este serviço 1.000 vezes",

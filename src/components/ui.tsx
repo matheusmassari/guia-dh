@@ -1,4 +1,25 @@
 import type { ReactNode } from "react";
+import { IconeChevron, IconeImagem } from "./icones";
+
+/**
+ * Logotipo corporativo Equatorial Energia. A arte é azul-marinho sólido; no
+ * tema escuro a classe `.logo-equatorial` (em globals.css) a inverte para
+ * branco. Usa <img> nativo — como o restante do app, o export é estático e
+ * sem loader, então next/image não se aplica; o basePath entra à mão.
+ */
+export function LogoEquatorial({ className = "" }: { className?: string }) {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`${base}/equatorial-energia.png`}
+      alt="Equatorial Energia"
+      width={1200}
+      height={324}
+      className={`logo-equatorial w-auto ${className}`}
+    />
+  );
+}
 
 /** Bloco de destaque. `tom` mapeia para as cores semânticas do tema. */
 export function Destaque({
@@ -75,9 +96,13 @@ export function Lista({
     <ul className="my-4 space-y-2">
       {itens.map((item, i) => (
         <li key={i} className="flex gap-3">
-          <span aria-hidden className="mt-px shrink-0 font-bold text-marca">
-            {marcador}
-          </span>
+          {marcador === "▸" ? (
+            <IconeChevron className="mt-1 size-3.5 shrink-0 text-marca" />
+          ) : (
+            <span aria-hidden className="mt-px shrink-0 font-bold text-marca">
+              {marcador}
+            </span>
+          )}
           <span className="text-pretty">{item}</span>
         </li>
       ))}
@@ -124,8 +149,8 @@ export function DiagramaOriginal({
 
   return (
     <details className="sem-impressao my-6 rounded-lg border border-borda bg-superficie-2">
-      <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold text-texto-suave select-none hover:text-marca">
-        <span aria-hidden>🖼️ </span>
+      <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-semibold text-texto-suave select-none hover:text-marca">
+        <IconeImagem className="size-4 shrink-0" />
         Ver diagrama original
       </summary>
       <div className="border-t border-borda p-4">

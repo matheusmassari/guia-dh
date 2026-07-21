@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { acharPagina, paginas, secoes, vizinhas } from "@/content/navegacao";
 import { conteudos } from "@/content/paginas";
+import { IconeSeta } from "@/components/icones";
 
 // Next.js 16: params é sempre uma Promise.
 type Props = { params: Promise<{ slug: string }> };
@@ -55,7 +56,10 @@ export default async function Page({ params }: Props) {
             href={`/${anterior.slug}/`}
             className="flex-1 rounded-lg border border-borda p-3 hover:bg-superficie-2"
           >
-            <span className="block text-sm text-texto-suave">← Anterior</span>
+            <span className="flex items-center gap-1.5 text-sm text-texto-suave">
+              <IconeSeta className="size-4 rotate-180" />
+              Anterior
+            </span>
             <span className="font-semibold">{anterior.titulo}</span>
           </Link>
         )}
@@ -64,7 +68,10 @@ export default async function Page({ params }: Props) {
             href={`/${proxima.slug}/`}
             className="flex-1 rounded-lg border border-borda p-3 text-right hover:bg-superficie-2"
           >
-            <span className="block text-sm text-texto-suave">Próxima →</span>
+            <span className="flex items-center justify-end gap-1.5 text-sm text-texto-suave">
+              Próxima
+              <IconeSeta className="size-4" />
+            </span>
             <span className="font-semibold">{proxima.titulo}</span>
           </Link>
         )}

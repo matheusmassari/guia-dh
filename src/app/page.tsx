@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { paginas, secoes } from "@/content/navegacao";
+import { LogoEquatorial } from "@/components/ui";
+import { IconeAviso, IconeEscudo, IconeFerramenta } from "@/components/icones";
 
 export default function Home() {
   return (
     <div>
       <header className="mb-10">
-        <p className="text-sm font-bold tracking-wider text-marca uppercase">
+        {/* <LogoEquatorial className="h-8" /> */}
+        <span aria-hidden className="mt-5 block h-1 w-12 rounded-full bg-acento" />
+        <p className="mt-4 text-sm font-bold tracking-wider text-marca uppercase">
           Desempenho Humano
         </p>
         <h1 className="mt-1 text-[2.2em] leading-tight font-bold text-balance">
@@ -20,32 +24,41 @@ export default function Home() {
       <div className="mb-10 grid gap-3 sm:grid-cols-3">
         <Link
           href="/armadilhas/"
-          className="rounded-xl border border-borda bg-superficie p-4 hover:border-marca"
+          className="rounded-xl border border-borda bg-superficie p-4 transition-colors hover:border-marca"
         >
-          <span aria-hidden className="text-2xl">
-            ⚠️
+          <span
+            aria-hidden
+            className="grid size-10 place-items-center rounded-lg bg-alerta-fundo"
+          >
+            <IconeAviso className="size-6 text-alerta" />
           </span>
-          <span className="mt-2 block font-bold">10 Armadilhas</span>
+          <span className="mt-3 block font-bold">10 Armadilhas</span>
           <span className="text-sm text-texto-suave">O que aumenta o erro</span>
         </Link>
         <Link
           href="/ferramentas/"
-          className="rounded-xl border border-borda bg-superficie p-4 hover:border-marca"
+          className="rounded-xl border border-borda bg-superficie p-4 transition-colors hover:border-marca"
         >
-          <span aria-hidden className="text-2xl">
-            🛠️
+          <span
+            aria-hidden
+            className="grid size-10 place-items-center rounded-lg bg-marca-suave"
+          >
+            <IconeFerramenta className="size-6 text-marca" />
           </span>
-          <span className="mt-2 block font-bold">Ferramentas</span>
+          <span className="mt-3 block font-bold">Ferramentas</span>
           <span className="text-sm text-texto-suave">STAR, OOPPPS, PARE</span>
         </Link>
         <Link
           href="/controles-criticos/"
-          className="rounded-xl border border-borda bg-superficie p-4 hover:border-marca"
+          className="rounded-xl border border-borda bg-superficie p-4 transition-colors hover:border-marca"
         >
-          <span aria-hidden className="text-2xl">
-            🛡️
+          <span
+            aria-hidden
+            className="grid size-10 place-items-center rounded-lg bg-marca-suave"
+          >
+            <IconeEscudo className="size-6 text-marca" />
           </span>
-          <span className="mt-2 block font-bold">Controles Críticos</span>
+          <span className="mt-3 block font-bold">Controles Críticos</span>
           <span className="text-sm text-texto-suave">Os 7 riscos fatais</span>
         </Link>
       </div>

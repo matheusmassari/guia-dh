@@ -6,6 +6,7 @@ import type {
   ModoDesempenho,
 } from "@/content/tipos";
 import { Cartao } from "./ui";
+import { Icone, IconeCheck, IconeChevron, IconeSeta } from "./icones";
 
 /** Armadilha → gatilhos → defesa. Substitui as 3 colunas ilegíveis do original. */
 export function ArmadilhaCard({ a }: { a: Armadilha }) {
@@ -31,9 +32,7 @@ export function ArmadilhaCard({ a }: { a: Armadilha }) {
           <ul className="space-y-1.5 text-[0.95em]">
             {a.gatilhos.map((g, i) => (
               <li key={i} className="flex gap-2">
-                <span aria-hidden className="text-alerta">
-                  ▸
-                </span>
+                <IconeChevron className="mt-1 size-3.5 shrink-0 text-alerta" />
                 <span className="text-pretty">{g}</span>
               </li>
             ))}
@@ -47,9 +46,7 @@ export function ArmadilhaCard({ a }: { a: Armadilha }) {
           <ul className="space-y-1.5 text-[0.95em] font-medium">
             {a.defesas.map((d, i) => (
               <li key={i} className="flex gap-2">
-                <span aria-hidden className="text-seguro">
-                  ✓
-                </span>
+                <IconeCheck className="mt-0.5 size-4 shrink-0 text-seguro" />
                 <span className="text-pretty">{d}</span>
               </li>
             ))}
@@ -110,9 +107,7 @@ export function ModoCard({ m }: { m: ModoDesempenho }) {
       <ul className="mt-4 space-y-1.5 text-[0.95em]">
         {m.palavrasChave.map((p, i) => (
           <li key={i} className="flex gap-2">
-            <span aria-hidden className={tom.texto}>
-              ▸
-            </span>
+            <IconeChevron className={`mt-1 size-3.5 shrink-0 ${tom.texto}`} />
             <span className="text-pretty">{p}</span>
           </li>
         ))}
@@ -156,18 +151,14 @@ export function AcronimoCard({ a }: { a: Acronimo }) {
 export function ControleCard({ c }: { c: ControleCritico }) {
   return (
     <Cartao className="border-t-4 border-t-alerta">
-      <h3 className="flex items-center gap-2 text-[1.1em] font-bold">
-        <span aria-hidden className="text-2xl">
-          {c.icone}
-        </span>
+      <h3 className="flex items-center gap-2.5 text-[1.1em] font-bold">
+        <Icone nome={c.icone} className="size-6 shrink-0 text-marca" />
         {c.risco}
       </h3>
       <ul className="mt-3 space-y-2 text-[0.95em]">
         {c.controles.map((x, i) => (
           <li key={i} className="flex gap-2">
-            <span aria-hidden className="text-seguro">
-              ✓
-            </span>
+            <IconeCheck className="mt-0.5 size-4 shrink-0 text-seguro" />
             <span className="text-pretty">{x}</span>
           </li>
         ))}
@@ -184,9 +175,7 @@ export function QueijoSuico({ camadas }: { camadas: string[] }) {
         <div className="flex min-w-[34rem] items-stretch gap-2">
           <div className="flex flex-col justify-center pr-2 text-right">
             <span className="text-sm font-bold text-perigo">PERIGO</span>
-            <span aria-hidden className="text-2xl text-perigo">
-              →
-            </span>
+            <IconeSeta className="mt-1 size-6 self-end text-perigo" />
           </div>
 
           {camadas.map((camada, i) => (
@@ -211,9 +200,7 @@ export function QueijoSuico({ camadas }: { camadas: string[] }) {
           ))}
 
           <div className="flex flex-col justify-center pl-2">
-            <span aria-hidden className="text-2xl text-perigo">
-              →
-            </span>
+            <IconeSeta className="mb-1 size-6 self-start text-perigo" />
             <span className="text-sm font-bold text-perigo">INCIDENTE</span>
           </div>
         </div>
